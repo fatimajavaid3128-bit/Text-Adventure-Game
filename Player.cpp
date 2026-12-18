@@ -23,7 +23,18 @@ void Player::addPoints(int amount) {
 
 // Display inventory
 void Player::showInventory() {
-    // We will write this later
+     cout << "\n===== YOUR INVENTORY =====\n";
+
+
+    if (inventory.empty()) {
+        cout << "Your inventory is empty.\n";
+    }
+    else {
+        for (int i = 0; i < inventory.size(); i++) {
+            cout << i + 1 << ". "
+                 << inventory[i] << endl;
+        }
+    }
 }
 
 
