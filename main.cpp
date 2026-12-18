@@ -2,9 +2,9 @@
 #include <ctime>
 #include <vector>
 #include <string>
-#include "player.h"
-#include "location.h"
-#include "gamefunction.h"
+#include "Player.h"
+#include "Location.h"
+#include "Gamefunction.h"
 using namespace std;
 
 int main() {

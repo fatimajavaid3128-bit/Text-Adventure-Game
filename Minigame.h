@@ -2,7 +2,7 @@
 #define MINIGAME_H
 
 
-#include "player.h"
+#include "Player.h"
 
 
 void playGuessingGame(Player& cat);

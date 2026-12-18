@@ -1,7 +1,7 @@
 #include <iostream>
 #include <cstdlib>
-#include "minigame.h"
-#include "gamefunction.h"
+#include "Minigame.h"
+#include "Gamefunction.h"
 
 
 using namespace std;

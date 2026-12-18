@@ -2,8 +2,8 @@
 #define GAMEFUNCTIONS_H
 
 
-#include "player.h"
-#include "location.h"
+#include "Player.h"
+#include "Location.h"
 #include <vector>
 #include <string>
 

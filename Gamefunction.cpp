@@ -4,8 +4,8 @@
 #include <vector>
 
 
-#include "gamefunction.h"
-#include "minigame.h"
+#include "Gamefunction.h"
+#include "Minigame.h"
 
 
 using namespace std;
