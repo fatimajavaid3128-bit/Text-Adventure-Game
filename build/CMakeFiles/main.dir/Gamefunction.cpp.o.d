@@ -156,5 +156,4 @@ CMakeFiles/main.dir/Gamefunction.cpp.o: \
  /usr/include/c++/13/bits/vector.tcc \
  /workspaces/Text-Adventure-Game/Gamefunction.h \
  /workspaces/Text-Adventure-Game/Player.h \
- /workspaces/Text-Adventure-Game/Location.h \
- /workspaces/Text-Adventure-Game/Minigame.h
+ /workspaces/Text-Adventure-Game/Location.h

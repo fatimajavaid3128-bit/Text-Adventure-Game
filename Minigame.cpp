@@ -1,68 +1,64 @@
-#include <iostream>
 #include <cstdlib>
+#include <string>
+#include "raylib.h"
 #include "Minigame.h"
 #include "Gamefunction.h"
 
-
 using namespace std;
 
+bool DrawMinigameButton(Rectangle button, string text) {
+    Vector2 mouse = GetMousePosition();
+    bool hovering = CheckCollisionPointRec(mouse, button);
+    if (hovering) {
+        DrawRectangleRec(button, DARKGRAY);
+    } else {
+        DrawRectangleRec(button, GRAY);
+    }
+    DrawRectangleLinesEx(button, 2, WHITE);
+    int textWidth = MeasureText(text.c_str(), 20);
+    DrawText(text.c_str(), button.x + (button.width - textWidth) / 2, button.y + 15, 20, WHITE);
+    return hovering && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+}
 
-void playGuessingGame(Player& cat) {
+void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool& turtleDone, string& turtleMsg, int& screen) {
+    DrawText("TURTLE GUESSING GAME", 270, 110, 32, GOLD);
+    DrawText(turtleMsg.c_str(), 150, 170, 22, WHITE);
 
+    if (!turtleDone) {
+        DrawText(("Attempts left: " + to_string(turtleAttempts)).c_str(), 150, 220, 22, YELLOW);
 
-    int secretNumber = rand() % 10 + 1;
-    int guess;
-    bool won = false;
+        for (int num = 1; num <= 10; num++) {
+            int col = (num - 1) % 5;
+            int row = (num - 1) / 5;
+            Rectangle btn = { 210.0f + col * 120.0f, 290.0f + row * 85.0f, 95.0f, 55.0f };
 
-
-    cout << "\n===== TURTLE GUESSING GAME =====\n";
-    cout << "Guess my lucky number!\n";
-    cout << "Choose a number between 1 and 10.\n";
-    cout << "You have 3 attempts.\n";
-
-
-    for (int i = 1; i <= 3; i++) {
-
-
-        cout << "\nAttempt " << i << ": ";
-        cin >> guess;
-
-
-        if (guess == secretNumber) {
-            cout << "Correct! You won!\n";
-            won = true;
-            break;
+            if (DrawMinigameButton(btn, to_string(num))) {
+                if (num == turtleSecret) {
+                    turtleDone = true;
+                    cat.addPoints(10);
+                    cat.addItem("Lighthouse Key");
+                    cat.addPoints(10);
+                    turtleMsg = "Correct! You won (+10 pts) and got the Lighthouse Key (+10 pts)!";
+                } else {
+                    turtleAttempts--;
+                    if (turtleAttempts > 0) {
+                        turtleMsg = "Wrong number! Try again.";
+                    } else {
+                        turtleDone = true;
+                        if (hasItem(cat, "Gold Bag")) {
+                            removeItem(cat, "Gold Bag");
+                            cat.addPoints(-20);
+                        }
+                        cat.addItem("Lighthouse Key");
+                        cat.addPoints(10);
+                        turtleMsg = "Out of attempts! Lost Gold Bag (-20 pts), got Lighthouse Key (+10 pts).";
+                    }
+                }
+            }
         }
-        else {
-            cout << "Wrong number! Try again.\n";
+    } else {
+        if (DrawMinigameButton({350, 500, 300, 55}, "CONTINUE TO HILL")) {
+            screen = 4;
         }
     }
-
-
-    if (won) {
-        cout << "\nTURTLE: Congratulations!\n";
-        cat.addPoints(10);
-        cout << "+10 points!\n";
-    }
-    else {
-        cout << "\nTURTLE: You lost my game!\n";
-        cout << "Give me your Gold Bag as payment!\n";
-
-
-        if (hasItem(cat, "Gold Bag")) {
-            removeItem(cat, "Gold Bag");
-            cat.addPoints(-20);
-            cout << "You gave the turtle your Gold Bag.\n";
-            cout << "-20 points!\n";
-        }
-    }
-
-
-    cout << "\nTURTLE: Here is your Lighthouse Key!\n";
-    cat.addItem("Lighthouse Key");
-    cat.addPoints(10);
-
-
-    cout << "+10 points for the Lighthouse Key!\n";
-    cout << "===== GAME OVER =====\n";
 }

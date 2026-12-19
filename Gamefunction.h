@@ -7,15 +7,17 @@
 #include <vector>
 #include <string>
 
+using namespace std;
 
+//Inventory functions
 bool hasItem(Player& cat, string item);
 void removeItem(Player& cat, string item);
-void showStatus(Player& cat) ;
+void showStatus(Player& cat);
 
-
+//Cleanup
 void cleanupWorld(vector<Location*>& world);
 
-
+//Adventure Functions
 void visitBeach(Player& cat, vector<Location*>& world);
 
 
