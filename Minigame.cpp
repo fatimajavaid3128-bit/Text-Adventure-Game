@@ -1,4 +1,3 @@
-#include <cstdlib>
 #include <string>
 #include "raylib.h"
 #include "Minigame.h"

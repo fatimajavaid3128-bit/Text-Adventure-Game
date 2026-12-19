@@ -134,6 +134,8 @@ int main() {
         // ========================================
         else if (screen == 1) {
             DrawText(("Welcome, " + cat->name + "!").c_str(), 80, 110, 30, WHITE);
+            // ASCII Art #1
+            DrawText(" /\\_/\\\n( o.o )\n > ^ <", 780, 110, 28, YELLOW);
             DrawText(world[0]->description.c_str(), 80, 170, 22, LIGHTGRAY);
             DrawText(world[1]->description.c_str(), 80, 220, 22, LIGHTGRAY);
             DrawText("You find a bottle with a message inside:", 80, 280, 22, WHITE);
@@ -270,7 +272,11 @@ if (boardedShip) {
 DrawText("WELCOME HOME!", 320, 130, 40, GREEN);
 DrawText(world[21]->description.c_str(), 280, 210, 25, WHITE);
 DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 280, 28, GOLD);
-} else {
+// ASCII Art #2
+DrawText(" /\_/\\n( ^.^ )\n > ^ <", 440, 340, 28, YELLOW);
+} 
+} 
+else {
 DrawText("GAME OVER", 360, 130, 40, RED);
 DrawText("The pirate refused to let you aboard.", 260, 210, 25, WHITE);
 }
