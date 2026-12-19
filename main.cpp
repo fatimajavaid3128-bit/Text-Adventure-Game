@@ -105,7 +105,7 @@ int main() {
         // ========================================
         if (screen == 0) {
             DrawText("THE LOST CAT ADVENTURE", 220, 120, 40, WHITE);
-            DrawText("What is your cat's name?", 300, 270, 25, WHITE);
+            DrawText("What is your cat's name?", 350, 270, 25, WHITE);
 
             int key = GetCharPressed();
             while (key > 0) {
@@ -134,8 +134,10 @@ int main() {
         // ========================================
         else if (screen == 1) {
             DrawText(("Welcome, " + cat->name + "!").c_str(), 80, 110, 30, WHITE);
-            // ASCII Art #1
-            DrawText(" /\\_/\\\n( o.o )\n > ^ <", 780, 110, 28, YELLOW);
+           // ASCII Art #1
+           DrawText("/\\_/\\", 790, 75, 28, YELLOW);
+           DrawText("( o.o )", 795, 102, 28, YELLOW);
+           DrawText(" > ^ <", 800, 129, 28, YELLOW);
             DrawText(world[0]->description.c_str(), 80, 170, 22, LIGHTGRAY);
             DrawText(world[1]->description.c_str(), 80, 220, 22, LIGHTGRAY);
             DrawText("You find a bottle with a message inside:", 80, 280, 22, WHITE);
@@ -232,7 +234,7 @@ int main() {
 // ========================================
 // SCREEN 6: PIRATE SHIP PASSWORD
 // ========================================
-else if (screen == 6) {
+ else if (screen == 6) {
 DrawText(world[20]->name.c_str(), 80, 110, 30, WHITE);
 DrawText("PIRATE: Only those who know the password can enter!", 80, 170, 22, WHITE);
 DrawText(("Enter password (Attempts left: " + to_string(3 - passwordTries) + "):").c_str(), 80, 230, 22, YELLOW);
@@ -265,25 +267,26 @@ screen = 7;
 }
 }
 // ========================================
-// SCREEN 7: ENDING SCREEN (HOME OR DOCK)
-// ========================================
-else if (screen == 7) {
-if (boardedShip) {
-DrawText("WELCOME HOME!", 320, 130, 40, GREEN);
-DrawText(world[21]->description.c_str(), 280, 210, 25, WHITE);
-DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 280, 28, GOLD);
-// ASCII Art #2
-DrawText(" /\_/\\n( ^.^ )\n > ^ <", 440, 340, 28, YELLOW);
-} 
-} 
-else {
-DrawText("GAME OVER", 360, 130, 40, RED);
-DrawText("The pirate refused to let you aboard.", 260, 210, 25, WHITE);
-}
-if (DrawButton({350, 500, 300, 55}, "FINISH")) {
-break;
-}
-}
+        // SCREEN 7: ENDING SCREEN (HOME OR DOCK)
+        // ========================================
+        else if (screen == 7) {
+            if (boardedShip) {
+                DrawText("WELCOME HOME!", 320, 130, 40, GREEN);
+                DrawText(world[21]->description.c_str(), 280, 210, 25, WHITE);
+                DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 270, 28, GOLD);
+                // ASCII Art #2
+                 DrawText("/\\_/\\", 455, 335, 28, YELLOW);
+                 DrawText("( ^.^ )", 470, 370, 28, YELLOW);
+                 DrawText(" > ^ <", 470, 400, 28, YELLOW);
+            } else {
+                DrawText("GAME OVER", 360, 130, 40, RED);
+                DrawText("The pirate refused to let you aboard.", 260, 210, 25, WHITE);
+            }
+
+            if (DrawButton({350, 500, 300, 55}, "FINISH")) {
+                break;
+            }
+        }
 // ========================================
 // SCREEN 8: TURTLE GUESSING MINIGAME
 // ========================================
