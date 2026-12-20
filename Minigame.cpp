@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include <string>
 #include "raylib.h"
 #include "Minigame.h"
@@ -5,27 +6,35 @@
 
 using namespace std;
 
-bool DrawMinigameButton(Rectangle button, string text) {
-    Vector2 mouse = GetMousePosition();
-    bool hovering = CheckCollisionPointRec(mouse, button);
-    if (hovering) {
+      // Draws each number button (1-10) on the minigame screen
+      bool DrawMinigameButton(Rectangle button, string text) {
+         Vector2 mouse = GetMousePosition();
+         bool hovering = CheckCollisionPointRec(mouse, button);
+
+
+      if (hovering) {
         DrawRectangleRec(button, DARKGRAY);
-    } else {
+    }
+     
+      else {
         DrawRectangleRec(button, GRAY);
     }
-    DrawRectangleLinesEx(button, 2, WHITE);
-    int textWidth = MeasureText(text.c_str(), 20);
-    DrawText(text.c_str(), button.x + (button.width - textWidth) / 2, button.y + 15, 20, WHITE);
-    return hovering && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+
+        DrawRectangleLinesEx(button, 2, WHITE);
+        int textWidth = MeasureText(text.c_str(), 20);
+        DrawText(text.c_str(), button.x + (button.width - textWidth) / 2, button.y + 15, 20, WHITE);
+        return hovering && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
-void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool& turtleDone, string& turtleMsg, int& screen) {
-    DrawText("TURTLE GUESSING GAME", 270, 110, 32, GOLD);
-    DrawText(turtleMsg.c_str(), 150, 170, 22, WHITE);
+      // Turtle guessing game: player gets 3 tries to guess a number from 1 to 10
+     void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool& turtleDone, string& turtleMsg, int& screen) {
+        DrawText("TURTLE GUESSING GAME", 270, 110, 32, GOLD);
+        DrawText(turtleMsg.c_str(), 150, 170, 22, WHITE);
 
-    if (!turtleDone) {
+     if (!turtleDone) {
         DrawText(("Attempts left: " + to_string(turtleAttempts)).c_str(), 150, 220, 22, YELLOW);
 
+        // Make 2 rows of 5 buttons for numbers 1-10
         for (int num = 1; num <= 10; num++) {
             int col = (num - 1) % 5;
             int row = (num - 1) / 5;
@@ -33,6 +42,7 @@ void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool&
 
             if (DrawMinigameButton(btn, to_string(num))) {
                 if (num == turtleSecret) {
+                    // Player guessed right -> give bonus points and Lighthouse Key
                     turtleDone = true;
                     cat.addPoints(10);
                     cat.addItem("Lighthouse Key");
@@ -43,6 +53,7 @@ void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool&
                     if (turtleAttempts > 0) {
                         turtleMsg = "Wrong number! Try again.";
                     } else {
+                        // Out of guesses -> take Gold Bag if they have it, still give the key
                         turtleDone = true;
                         if (hasItem(cat, "Gold Bag")) {
                             removeItem(cat, "Gold Bag");
@@ -55,9 +66,12 @@ void playGuessingGame(Player& cat, int& turtleSecret, int& turtleAttempts, bool&
                 }
             }
         }
-    } else {
-        if (DrawMinigameButton({350, 500, 300, 55}, "CONTINUE TO HILL")) {
-            screen = 4;
+    } 
+    
+                  else {
+           // Done with the minigame, move on to the hill
+                     if (DrawMinigameButton({350, 500, 300, 55}, "CONTINUE TO HILL")) {
+                        screen = 4;
         }
     }
 }
