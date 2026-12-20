@@ -1,15 +1,17 @@
 {
   "name": "The Lost Cat Adventure (C++ Raylib)",
-  "image": "mcr.microsoft.com/devcontainers/cpp:ubuntu-24.04",
+  "image": "https://microsoft.com",
   "features": {
     "ghcr.io/devcontainers/features/desktop-lite:1": {}
   },
   "containerEnv": { "DISPLAY": ":1" },
   "forwardPorts": [6080],
-  "portsAttributes": {
-    "6080": { "label": "Desktop", "onAutoForward": "openBrowser" }
+  "portsAttributes":  {
+     "6080": { "label": "Desktop", "onAutoForward": "openBrowser" }
   },
-"onCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libraylib-dev libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev",  "customizations": {
+  "onCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libraylib-dev libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev xvfb x11vnc fluxbox novnc websockify",
+  "postStartCommand": "Xvfb :1 -screen 0 1280x800x24 >/dev/null 2>&1 & DISPLAY=:1 fluxbox >/dev/null 2>&1 & x11vnc -display :1 -nopw -forever -shared >/dev/null 2>&1 & websockify --web=/usr/share/novnc/ 6080 localhost:5900 >/dev/null 2>&1 &",
+  "customizations": {
     "vscode": { "extensions": ["ms-vscode.cmake-tools", "ms-vscode.cpptools"] }
   }
 }
