@@ -21,8 +21,8 @@ How to Run It (GitHub Codespaces)
 1. Click the green Code button -> Codespaces -> Create codespace on main.
 2. Open the terminal and build/run the game:
 
-cmake -B build && cmake --build build
-DISPLAY=:1 ./build/main
+cmake -B build
+cmake --build build && ./build/main
 
 
 Open the PORTS tab at the bottom, click the globe icon next to port 6080, and click vnc.html in your browser to play.
