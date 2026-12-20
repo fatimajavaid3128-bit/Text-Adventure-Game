@@ -420,9 +420,9 @@ int main() {
           DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 270, 28, GOLD);
 
          // House ASCII art
-         DrawText("//\\", 485, 315, 26, YELLOW);
-         DrawText("/  \", 478, 340, 26, YELLOW);
-         DrawText("/____\", 462, 365, 26, YELLOW);
+         DrawText("/\\", 480, 315, 26, YELLOW);
+         DrawText("/  \\", 478, 340, 26, YELLOW);
+         DrawText("/____\\", 462, 365, 26, YELLOW);
          DrawText("| [] |", 490, 390, 26, YELLOW);
 } 
      
