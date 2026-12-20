@@ -1,3 +1,7 @@
+// Citations:
+// This code is based on the Raylib C++ template by Raylib, which can be found at https://github.com/raysan5/raylib.
+// Used ChatGPT to help with debugging and code optimization, as well as understanding how to implement raylib for creating the
+// screens to fit the transitions and what we wanted to specifically do with our code
 
 
 //The Lost Cat Adventure
@@ -79,7 +83,7 @@ int main() {
     world.push_back(new Location("14. Market", "A merchant is selling unusual items."));
     world.push_back(new Location("15. Park", "You enter a peaceful park."));
     world.push_back(new Location("16. Fountain", "There is a beautiful fountain and a turtle nearby."));
-
+    
     // Endgame locations
     world.push_back(new Location("17. Hill", "You climb a hill and see a lighthouse in the distance."));
     world.push_back(new Location("18. Lighthouse", "A mysterious lighthouse stands on the edge of the island."));
