@@ -438,8 +438,8 @@ int main() {
         DrawText("> ^ <", 475, 390, 28, SKYBLUE);
 }
        
-        if (DrawButton({350, 500, 300, 55}, "FINISH")) {
-        exitGame = true;
+        if (DrawButton({350, 500, 300, 55}, "EXIT GAME")) {
+           exitGame = true;
 }
 
 }
