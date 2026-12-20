@@ -433,7 +433,7 @@ int main() {
 
 
         // Sad cat ASCII art
-        DrawText("//\_/\\", 450, 330, 28, SKYBLUE);
+        DrawText("//\\_/\\", 450, 330, 28, SKYBLUE);
         DrawText("( T.T )", 455, 360, 28, SKYBLUE);
         DrawText("> ^ <", 475, 390, 28, SKYBLUE);
 }
