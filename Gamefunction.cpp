@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "Gamefunction.h"
+#include "Minigame.h"
 
 using namespace std;
 

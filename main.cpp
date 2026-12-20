@@ -20,6 +20,7 @@ int passwordTries = 0;
 bool enteredLighthouse = false;
 bool hasMap = false;
 bool boardedShip = false;
+bool exitGame = false;
 
 // Turtle Minigame Variables (Screen 8)
 int turtleSecret = 1;
@@ -84,7 +85,7 @@ int main() {
     // ========================================
     // GAME LOOP
     // ========================================
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose() && !exitGame) {
         BeginDrawing();
         ClearBackground(Color{30, 45, 65, 255});
 
@@ -130,18 +131,21 @@ int main() {
         }
 
         // ========================================
-        // SCREEN 1: SHIPWRECK & OCEAN BOTTLE
+        // SCREEN 1: 1. SHIPWRECK & 2. OCEAN
         // ========================================
         else if (screen == 1) {
             DrawText(("Welcome, " + cat->name + "!").c_str(), 80, 110, 30, WHITE);
-           // ASCII Art #1
-           DrawText("/\\_/\\", 790, 75, 28, YELLOW);
-           DrawText("( o.o )", 795, 102, 28, YELLOW);
-           DrawText(" > ^ <", 800, 129, 28, YELLOW);
-            DrawText(world[0]->description.c_str(), 80, 170, 22, LIGHTGRAY);
-            DrawText(world[1]->description.c_str(), 80, 220, 22, LIGHTGRAY);
-            DrawText("You find a bottle with a message inside:", 80, 280, 22, WHITE);
-            DrawText("\"FIND THE LIGHTHOUSE IF YOU WANT TO BOARD OUR SHIP!\"", 80, 320, 22, YELLOW);
+            // ASCII Art #1
+            DrawText("/\\_/\\", 820, 75, 28, YELLOW);
+            DrawText("( o.o )", 825, 102, 28, YELLOW);
+            DrawText("> ^ <", 845, 129, 28, YELLOW);
+
+            DrawText(world[0]->name.c_str(), 80, 160, 24, GOLD);
+            DrawText(world[0]->description.c_str(), 80, 190, 21, LIGHTGRAY);
+            DrawText(world[1]->name.c_str(), 80, 240, 24, GOLD);
+            DrawText(world[1]->description.c_str(), 80, 270, 21, LIGHTGRAY);
+            DrawText("Inside a floating bottle, a note reads:", 80, 320, 21, WHITE);
+            DrawText("\"FIND THE LIGHTHOUSE IF YOU WANT TO BOARD OUR SHIP!\"", 80, 350, 21, YELLOW);
 
             if (DrawButton({350, 520, 300, 55}, "NEXT: GO TO BEACH")) {
                 cat->addItem("Mysterious Bottle");
@@ -151,148 +155,268 @@ int main() {
         }
 
         // ========================================
-        // SCREEN 2: BEACH & FIRST DECISION
+        // SCREEN 2: 3. BEACH & 4. SANDY PATH
         // ========================================
         else if (screen == 2) {
-            DrawText(world[2]->name.c_str(), 80, 110, 30, WHITE);
-            DrawText("You found a Food Bag on the beach! (+5 points)", 80, 170, 22, GREEN);
-            DrawText(world[3]->name.c_str(), 80, 250, 28, WHITE);
-            DrawText(world[3]->description.c_str(), 80, 300, 22, LIGHTGRAY);
+            DrawText(world[2]->name.c_str(), 80, 110, 28, GOLD);
+            DrawText(world[2]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+            DrawText("You found a Food Bag on the beach! (+5 points)", 80, 180, 22, GREEN);
+
+            DrawText(world[3]->name.c_str(), 80, 250, 28, GOLD);
+            DrawText(world[3]->description.c_str(), 80, 285, 22, LIGHTGRAY);
 
             if (DrawButton({180, 500, 280, 55}, "LEFT: MOUNTAINS")) {
                 goMountainsPath(*cat, world);
-                screen = 3;
+                screen = 9;
             }
             if (DrawButton({540, 500, 280, 55}, "RIGHT: FOREST")) {
                 goForestPath(*cat, world);
+                screen = 11;
+            }
+        }
+
+        // ========================================
+        // SCREEN 9: 5. MOUNTAINS & 6. MOUNTAIN LADDER
+        // ========================================
+        else if (screen == 9) {
+            DrawText(world[4]->name.c_str(), 80, 110, 28, GOLD);
+            DrawText(world[4]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+
+            DrawText(world[5]->name.c_str(), 80, 230, 28, GOLD);
+            DrawText(world[5]->description.c_str(), 80, 265, 22, LIGHTGRAY);
+            DrawText("+5 points for climbing the mountain!", 80, 305, 22, GREEN);
+
+            if (DrawButton({340, 500, 320, 55}, "NEXT: EXPLORE RIVER")) {
+                screen = 10;
+            }
+        }
+
+        // ========================================
+        // SCREEN 10: 7. RIVER & 8. WATERFALL
+        // ========================================
+        else if (screen == 10) {
+            DrawText(world[6]->name.c_str(), 80, 110, 28, GOLD);
+            DrawText(world[6]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+            DrawText("You found a Golden Key and a Gold Bag! (+20 points)", 80, 185, 22, GREEN);
+
+            DrawText(world[7]->name.c_str(), 80, 260, 28, GOLD);
+            DrawText(world[7]->description.c_str(), 80, 295, 22, LIGHTGRAY);
+
+            if (DrawButton({340, 500, 320, 55}, "NEXT: MAIN ROAD")) {
                 screen = 3;
             }
         }
 
         // ========================================
-        // SCREEN 3: MAIN ROAD & SECOND DECISION
+        // SCREEN 11: 9. FOREST & 10. PARROT
         // ========================================
-        else if (screen == 3) {
-            DrawText(world[11]->name.c_str(), 80, 110, 30, WHITE);
-            DrawText("You found a Golden Key and a Gold Bag! (+25 points)", 80, 170, 22, GREEN);
-            DrawText("You have reached the main road! Two paths lie ahead:", 80, 240, 22, LIGHTGRAY);
-            DrawText("LEFT: Village    |    RIGHT: Park", 80, 290, 24, YELLOW);
+        else if (screen == 11) {
+            DrawText(world[8]->name.c_str(), 80, 110, 28, GOLD);
+            DrawText(world[8]->description.c_str(), 80, 145, 22, LIGHTGRAY);
 
-            if (DrawButton({180, 500, 280, 55}, "LEFT: VILLAGE")) {
-                goVillagePath(*cat, world);
-                screen = 4;
-            }
-            if (DrawButton({540, 500, 280, 55}, "RIGHT: PARK")) {
-                goParkPath(*cat, world);
-                turtleSecret = rand() % 10 + 1;
-                turtleAttempts = 3;
-                turtleDone = false;
-                turtleMsg = "TURTLE: Guess my lucky number between 1 and 10!";
-                screen = 8;
+            DrawText(world[9]->name.c_str(), 80, 230, 28, GOLD);
+            DrawText(world[9]->description.c_str(), 80, 265, 22, LIGHTGRAY);
+            DrawText("You freed the parrot (+5 pts)! It flies toward a cabin.", 80, 305, 22, GREEN);
+
+            if (DrawButton({340, 500, 320, 55}, "NEXT: FOLLOW TO CABIN")) {
+                screen = 12;
             }
         }
 
         // ========================================
-        // SCREEN 4: HILL & LIGHTHOUSE
+        // SCREEN 12: 11. CABIN
         // ========================================
-        else if (screen == 4) {
-            DrawText(world[16]->name.c_str(), 80, 110, 30, WHITE);
-            DrawText("You obtained the Lighthouse Key!", 80, 170, 22, GREEN);
-            DrawText(world[16]->description.c_str(), 80, 230, 22, LIGHTGRAY);
-
-            if (DrawButton({320, 500, 360, 55}, "CLIMB HILL & ENTER LIGHTHOUSE")) {
-                climbHill(*cat, world);
-                enteredLighthouse = visitLighthouse(*cat, world);
-                if (enteredLighthouse) {
-                    hasMap = openTreasureBox(*cat, world);
-                }
-                screen = 5;
-            }
-        }
-
-        // ========================================
-        // SCREEN 5: LOCKED BOX & HIDDEN DOCK
-        // ========================================
-        else if (screen == 5) {
-            if (enteredLighthouse && hasMap) {
-                DrawText(world[18]->name.c_str(), 80, 110, 30, WHITE);
-                DrawText("You opened the box with your Golden Key!", 80, 170, 22, GREEN);
-                DrawText("Inside you found a Secret Map and a Pirate Password:", 80, 220, 22, LIGHTGRAY);
-                DrawText("PASSWORD: MOONLIGHT", 80, 270, 26, YELLOW);
-
-                if (DrawButton({350, 500, 300, 55}, "GO TO HIDDEN DOCK")) {
-                    enterHiddenDock(*cat, world);
-                    screen = 6;
-                }
-            } else {
-                DrawText("You cannot continue without opening the box.", 80, 200, 25, RED);
-                if (DrawButton({350, 500, 300, 55}, "EXIT")) {
-                    break;
-}
+        else if (screen == 12) {
+            DrawText(world[10]->name.c_str(), 80, 110, 28, GOLD);
+DrawText(world[10]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+DrawText("Inside the cabinet, you find a Golden Key and a Gold Bag! (+20 points)", 80, 195, 22, GREEN);
+DrawText("You follow a narrow path out of the woods.", 80, 250, 22, WHITE);
+if (DrawButton({340, 500, 320, 55}, "NEXT: MAIN ROAD")) {
+screen = 3;
 }
 }
 // ========================================
-// SCREEN 6: PIRATE SHIP PASSWORD
+// SCREEN 3: 12. MAIN ROAD & SECOND DECISION
 // ========================================
- else if (screen == 6) {
-DrawText(world[20]->name.c_str(), 80, 110, 30, WHITE);
-DrawText("PIRATE: Only those who know the password can enter!", 80, 170, 22, WHITE);
-DrawText(("Enter password (Attempts left: " + to_string(3 - passwordTries) + "):").c_str(), 80, 230, 22, YELLOW);
-int key = GetCharPressed();
-while (key > 0) {
-if (key >= 32 && key <= 125 && passwordGuess.length() < 15) {
-passwordGuess += (char)key;
+else if (screen == 3) {
+DrawText(world[11]->name.c_str(), 80, 110, 30, GOLD);
+DrawText(world[11]->description.c_str(), 80, 150, 22, LIGHTGRAY);
+DrawText("Two paths lie ahead:", 80, 220, 22, WHITE);
+DrawText("LEFT: Village    |    RIGHT: Park", 80, 265, 24, YELLOW);
+if (DrawButton({180, 500, 280, 55}, "LEFT: VILLAGE")) {
+goVillagePath(*cat, world);
+screen = 13;
 }
-key = GetCharPressed();
-}
-if (IsKeyPressed(KEY_BACKSPACE) && !passwordGuess.empty()) {
-passwordGuess.pop_back();
-}
-DrawRectangleLines(350, 300, 300, 45, WHITE);
-DrawText(passwordGuess.c_str(), 365, 312, 22, YELLOW);
-if (DrawButton({350, 420, 300, 55}, "BOARD SHIP")) {
-if (passwordGuess == "MOONLIGHT" || passwordGuess == "moonlight") {
-boardShip(*cat, world);
-goHome(*cat, world);
-boardedShip = true;
-screen = 7;
-} else {
-passwordTries++;
-passwordGuess = "";
-if (passwordTries >= 3) {
-boardedShip = false;
-screen = 7;
-}
-}
+if (DrawButton({540, 500, 280, 55}, "RIGHT: PARK")) {
+goParkPath(*cat, world);
+screen = 14;
 }
 }
 // ========================================
-        // SCREEN 7: ENDING SCREEN (HOME OR DOCK)
-        // ========================================
-        else if (screen == 7) {
-            if (boardedShip) {
-                DrawText("WELCOME HOME!", 320, 130, 40, GREEN);
-                DrawText(world[21]->description.c_str(), 280, 210, 25, WHITE);
-                DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 270, 28, GOLD);
-                // ASCII Art #2
-                 DrawText("/\\_/\\", 455, 335, 28, YELLOW);
-                 DrawText("( ^.^ )", 470, 370, 28, YELLOW);
-                 DrawText(" > ^ <", 470, 400, 28, YELLOW);
-            } else {
-                DrawText("GAME OVER", 360, 130, 40, RED);
-                DrawText("The pirate refused to let you aboard.", 260, 210, 25, WHITE);
-            }
-
-            if (DrawButton({350, 500, 300, 55}, "FINISH")) {
-                break;
-            }
-        }
+// SCREEN 13: 13. VILLAGE & 14. MARKET
+// ========================================
+else if (screen == 13) {
+DrawText(world[12]->name.c_str(), 80, 110, 28, GOLD);
+DrawText(world[12]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+DrawText("A villager tells you about a hidden pirate dock! (+5 points)", 80, 180, 22, GREEN);
+DrawText(world[13]->name.c_str(), 80, 250, 28, GOLD);
+DrawText(world[13]->description.c_str(), 80, 285, 22, LIGHTGRAY);
+DrawText("You trade your Gold Bag for the LIGHTHOUSE KEY! (+15 points)", 80, 325, 22, GREEN);
+if (DrawButton({340, 500, 320, 55}, "NEXT: CLIMB THE HILL")) {
+climbHill(*cat, world);
+screen = 4;
+}
+}
+// ========================================
+// SCREEN 14: 15. PARK & 16. FOUNTAIN
+// ========================================
+else if (screen == 14) {
+DrawText(world[14]->name.c_str(), 80, 110, 28, GOLD);
+DrawText(world[14]->description.c_str(), 80, 145, 22, LIGHTGRAY);
+DrawText(world[15]->name.c_str(), 80, 230, 28, GOLD);
+DrawText(world[15]->description.c_str(), 80, 265, 22, LIGHTGRAY);
+DrawText("You drink from the fountain (+5 pts). The turtle challenges you!", 80, 305, 22, YELLOW);
+if (DrawButton({320, 500, 360, 55}, "PLAY TURTLE GUESSING GAME")) {
+turtleSecret = rand() % 10 + 1;
+turtleAttempts = 3;
+turtleDone = false;
+turtleMsg = "TURTLE: Guess my lucky number between 1 and 10!";
+screen = 8;
+}
+}
 // ========================================
 // SCREEN 8: TURTLE GUESSING MINIGAME
 // ========================================
 else if (screen == 8) {
 playGuessingGame(*cat, turtleSecret, turtleAttempts, turtleDone, turtleMsg, screen);
 }
+// ========================================
+// SCREEN 4: 17. HILL
+// ========================================
+else if (screen == 4) {
+DrawText(world[16]->name.c_str(), 80, 110, 30, GOLD);
+DrawText(world[16]->description.c_str(), 80, 155, 22, LIGHTGRAY);
+DrawText("+5 points for climbing the hill!", 80, 200, 22, GREEN);
+if (DrawButton({320, 500, 360, 55}, "NEXT: GO TO LIGHTHOUSE")) {
+enteredLighthouse = visitLighthouse(*cat, world);
+screen = 15;
+}
+}
+// ========================================
+// SCREEN 15: 18. LIGHTHOUSE
+// ========================================
+else if (screen == 15) {
+DrawText(world[17]->name.c_str(), 80, 110, 30, GOLD);
+DrawText(world[17]->description.c_str(), 80, 155, 22, LIGHTGRAY);
+if (enteredLighthouse) {
+DrawText("You unlocked the lighthouse door with your Lighthouse Key! (+10 pts)", 80, 210, 22, GREEN);
+if (DrawButton({320, 500, 360, 55}, "NEXT: INSPECT LOCKED BOX")) {
+hasMap = openTreasureBox(*cat, world);
+screen = 5;
+}
+} else {
+DrawText("The door is locked and you don't have the Lighthouse Key!", 80, 210, 22, RED);
+if (DrawButton({350, 500, 300, 55}, "EXIT")) {
+break;
+}
+}
+}
+// ========================================
+// SCREEN 5: 19. LOCKED BOX
+// ========================================
+else if (screen == 5) {
+DrawText(world[18]->name.c_str(), 80, 110, 30, GOLD);
+DrawText(world[18]->description.c_str(), 80, 150, 22, LIGHTGRAY);
+if (enteredLighthouse && hasMap) {
+DrawText("You opened the box with your Golden Key! (+10 points)", 80, 200, 22, GREEN);
+DrawText("Inside you found a Secret Map and a Pirate Password:", 80, 245, 22, WHITE);
+DrawText("PASSWORD: MOONLIGHT", 80, 290, 26, YELLOW);
+if (DrawButton({350, 500, 300, 55}, "NEXT: HIDDEN DOCK")) {
+enterHiddenDock(*cat, world);
+screen = 6;
+}
+} else {
+DrawText("You cannot continue without opening the box.", 80, 220, 25, RED);
+if (DrawButton({350, 500, 300, 55}, "EXIT")) {
+break;
+}
+}
+}
+        // ========================================
+        // SCREEN 6: 20. HIDDEN DOCK & 21. PIRATE SHIP
+        // ========================================
+        else if (screen == 6) {
+            DrawText(world[19]->name.c_str(), 80, 100, 24, GOLD);
+            DrawText(world[19]->description.c_str(), 80, 130, 20, LIGHTGRAY);
+
+            DrawText(world[20]->name.c_str(), 80, 175, 24, GOLD);
+            DrawText("PIRATE: Only those who know the password can enter!", 80, 210, 21, WHITE);
+            DrawText(("Enter password (Attempts left: " + to_string(3 - passwordTries) + "):").c_str(), 80, 250, 21, YELLOW);
+
+            if (passwordTries > 0) {
+                DrawText("Wrong password! Try again.", 365, 365, 20, RED);
+            }
+
+            int key = GetCharPressed();
+            while (key > 0) {
+                if (key >= 32 && key <= 125 && passwordGuess.length() < 15) {
+                    passwordGuess += (char)key;
+                }
+                key = GetCharPressed();
+            }
+            if (IsKeyPressed(KEY_BACKSPACE) && !passwordGuess.empty()) {
+                passwordGuess.pop_back();
+            }
+
+            DrawRectangleLines(350, 305, 300, 45, WHITE);
+            DrawText(passwordGuess.c_str(), 365, 317, 22, YELLOW);
+
+            if (DrawButton({350, 420, 300, 55}, "BOARD SHIP")) {
+                if (passwordGuess == "MOONLIGHT" || passwordGuess == "moonlight") {
+                    boardShip(*cat, world);
+                    goHome(*cat, world);
+                    boardedShip = true;
+                    screen = 7;
+                } else {
+                    passwordTries++;
+                    passwordGuess = "";
+                    if (passwordTries >= 3) {
+                        boardedShip = false;
+                        screen = 7;
+                    }
+                }
+            }
+        }
+       // ========================================
+       // SCREEN 7: 22. HOME (ENDING SCREEN)
+       // ========================================
+        else if (screen == 7) {
+            if (boardedShip) {
+                DrawText("WELCOME HOME!", 320, 120, 40, GREEN);
+                DrawText(world[21]->name.c_str(), 420, 175, 24, GOLD);
+                DrawText(world[21]->description.c_str(), 280, 215, 25, WHITE);
+                DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 270, 28, GOLD);
+
+                // ASCII Art #2: House
+                DrawText("/\\", 485, 315, 26, YELLOW);
+                DrawText("/  \\", 478, 340, 26, YELLOW);
+                DrawText("/____\\", 462, 365, 26, YELLOW);
+                DrawText("| [] |", 490, 390, 26, YELLOW);
+            }  else {
+                DrawText("GAME OVER", 360, 140, 40, RED);
+                DrawText("Wrong password! The pirate refused to let you aboard.", 180, 215, 24, WHITE);
+                DrawText(("Final Points: " + to_string(cat->points)).c_str(), 350, 270, 28, GOLD);
+
+                // ASCII Art #3: Sad Cat
+                DrawText("/\\_/\\", 450, 330, 28, SKYBLUE);
+                DrawText("( T.T )", 455, 360, 28, SKYBLUE);
+                DrawText("> ^ <", 475, 390, 28, SKYBLUE);
+            }
+            if (DrawButton({350, 500, 300, 55}, "FINISH")) {
+                exitGame = true;
+            }
+        }
+
 EndDrawing();
 }
 if (cat != nullptr) {
