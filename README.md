@@ -7,7 +7,7 @@ Next, the cat reaches a sign and has to choose between two paths: the forest or 
 Forest: The cat saves a parrot stuck in wires. The parrot flies to a cabin, and the cat follows it. Inside the cabin, the cat finds a Golden Key.
 Mountain: The cat climbs a ladder and explores a river. The cat finds a Golden Key near a waterfall.
 Both paths lead to the main road. The cat must then choose between the village and the park.
-Village: The cat meets a villager who tells a story about pirates. Then, a merchant trades the cat's food bag for a Lighthouse Key.
+Village: The cat meets a villager who tells a story about pirates. Then, a merchant trades the cat's gold bag for a Lighthouse Key.
 Park: The cat finds a fountain and meets a turtle. The turtle asks the cat to play a guessing game. After the game, the turtle gives the cat a Lighthouse Key.
 After that, the cat climbs a hill and sees a lighthouse. The cat uses the Lighthouse Key to enter. Inside, it finds a locked box that needs the Golden Key. The cat opens the box and finds a secret map and a pirate password.
 The map leads the cat to a hidden dock where a pirate ship is waiting. The cat enters the correct password and gets on the ship.
