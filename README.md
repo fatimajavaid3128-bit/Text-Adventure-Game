@@ -25,4 +25,4 @@ cmake -B build
 cmake --build build && ./build/main
 
 
-Open the PORTS tab at the bottom, click the globe icon next to port 6080, and click vnc.html in your browser to play.
+Open the PORTS tab at the bottom, click the globe icon next to port 6080, and connect in your browser to play.
