@@ -1,28 +1,33 @@
-
-# Consider dependencies only in project.
-set(CMAKE_DEPENDS_IN_PROJECT_ONLY OFF)
-
 # The set of languages for which implicit dependencies are needed:
 set(CMAKE_DEPENDS_LANGUAGES
+  "C"
+  )
+# The set of files for implicit dependencies of each language:
+set(CMAKE_DEPENDS_CHECK_C
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/raudio.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/raudio.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rcore.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rcore.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rmodels.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rmodels.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rshapes.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rshapes.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rtext.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtext.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rtextures.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtextures.c.o"
+  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/utils.c" "/workspaces/Text-Adventure-Game/build/_deps/raylib-build/raylib/CMakeFiles/raylib.dir/utils.c.o"
+  )
+set(CMAKE_C_COMPILER_ID "GNU")
+
+# Preprocessor definitions for this target.
+set(CMAKE_TARGET_DEFINITIONS_C
+  "GRAPHICS_API_OPENGL_33"
+  "PLATFORM_DESKTOP"
   )
 
-# The set of dependency files which are needed:
-set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/raudio.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/raudio.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/raudio.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rcore.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rcore.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rcore.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rmodels.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rmodels.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rmodels.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rshapes.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rshapes.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rshapes.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rtext.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtext.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtext.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/rtextures.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtextures.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/rtextures.c.o.d"
-  "/workspaces/Text-Adventure-Game/build/_deps/raylib-src/src/utils.c" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/utils.c.o" "gcc" "_deps/raylib-build/raylib/CMakeFiles/raylib.dir/utils.c.o.d"
+# The include file search paths:
+set(CMAKE_C_TARGET_INCLUDE_PATH
+  "_deps/raylib-src/src"
+  "_deps/raylib-src/src/external/glfw/include"
   )
 
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES
-  )
-
-# Targets to which this target links which contain Fortran sources.
-set(CMAKE_Fortran_TARGET_FORWARD_LINKED_INFO_FILES
+# Targets to which this target links.
+set(CMAKE_TARGET_LINKED_INFO_FILES
   )
 
 # Fortran module output directory.

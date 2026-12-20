@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/workspaces/Text-Adventure-Game/build/_deps/raylib-subbuild/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
