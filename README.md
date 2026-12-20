@@ -26,3 +26,5 @@ cmake --build build && ./build/main
 
 
 Open the PORTS tab at the bottom, click the globe icon next to port 6080, and connect in your browser to play.
+
+When it connects you just type your name or whatever name you want to put and you can start the game. When putting your name you don't have to press on the box you can just write your name and press on start game.
