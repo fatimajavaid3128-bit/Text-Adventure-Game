@@ -1,1 +1,28 @@
-{"image":"mcr.microsoft.com/devcontainers/universal:2"}
+{
+  "name": "The Lost Cat Adventure (C++ Raylib)",
+  "image": "ubuntu:22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "DISPLAY": ":1"
+  },
+  "forwardPorts": [
+    6080
+  ],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "onCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential cmake git libasound2-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libglu1-mesa-dev libxcursor-dev libxinerama-dev libwayland-dev libxkbcommon-dev libopengl-dev",
+  "postStartCommand": "rm -f /tmp/.X1-lock /tmp/.X11-unix/X1 && /usr/local/share/desktop-init.sh >/dev/null 2>&1 & for i in $(seq 1 15); do xdpyinfo -display :1 >/dev/null 2>&1 && break; sleep 1; done",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cmake-tools", "ms-vscode.cpptools"]
+    }
+  }
+}
